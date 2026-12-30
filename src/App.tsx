@@ -1,10 +1,10 @@
 import { Fragment, useState } from "react";
 import { accessories, recipes, sauces } from "./data";
-import type { Accessory, BatchRecipe, QuickRecipe, Sauce } from "./types";
+import type { Accessory, BatchRecipe, QuickRecipe, SmoothieRecipe, Sauce } from "./types";
 import Builder from "./Builder";
 import { MatrixView } from "./Matrix";
 
-type AnyRecipe = QuickRecipe | BatchRecipe;
+type AnyRecipe = QuickRecipe | BatchRecipe | SmoothieRecipe;
 type Tab = "recipes" | "sauces" | "accessories" | "builder";
 
 function ViewToggle({
@@ -88,11 +88,15 @@ interface Column {
     value: (r: AnyRecipe) => string;
 }
 
-const baseColumns: Column[] = [
-    { key: "total", label: "Total", value: (r) => `${r.total_time}m` },
-    { key: "active", label: "Active", value: (r) => `${r.active_time}m` },
+const smoothieColumns: Column[] = [
     { key: "kcal", label: "kcal", value: (r) => `${r.calories_kcal}` },
     { key: "protein", label: "Protein", value: (r) => `${r.protein_g}g` },
+];
+
+const baseColumns: Column[] = [
+    { key: "total", label: "Total", value: (r) => "total_time" in r ? `${r.total_time}m` : "" },
+    { key: "active", label: "Active", value: (r) => "active_time" in r ? `${r.active_time}m` : "" },
+    ...smoothieColumns,
 ];
 
 const quickColumns: Column[] = [
@@ -100,12 +104,12 @@ const quickColumns: Column[] = [
     {
         key: "equipment",
         label: "Equipment",
-        value: (r) => r.equipment.join(", "),
+        value: (r) => "equipment" in r ? r.equipment.join(", ") : "",
     },
     {
         key: "sauce",
         label: "Sauce",
-        value: (r) => findSauce(r.sauce)?.name ?? "",
+        value: (r) => "sauce" in r ? findSauce(r.sauce)?.name ?? "" : "",
     },
 ];
 
@@ -140,14 +144,14 @@ function RecipeRow({
     open: boolean;
     onToggle: () => void;
 }) {
-    const sauce = findSauce(recipe.sauce);
+    const sauce = "sauce" in recipe ? findSauce(recipe.sauce) : undefined;
     return (
         <>
             <tr className="recipe-row" onClick={onToggle} aria-expanded={open}>
                 <td>
                     <span className="chevron">{open ? "▾" : "▸"}</span>{" "}
                     <strong>{recipe.name}</strong>{" "}
-                    <span className="dim">{recipe.cuisine}</span>
+                    <span className="dim">{"cuisine" in recipe && recipe.cuisine}</span>
                 </td>
                 {columns.map((col) => {
                     const title =
@@ -191,8 +195,18 @@ function RecipeRow({
                                     </p>
                                 </section>
                             )}
+                            {"servings" in recipe && (
+                                <section>
+                                    <h4>Shared smoothie base</h4>
+                                    <ul>
+                                        {recipes.smoothie_base.map((ing) => (
+                                            <li key={ing}>{ing}</li>
+                                        ))}
+                                    </ul>
+                                </section>
+                            )}
                             <section>
-                                <h4>Ingredients</h4>
+                                <h4>{"servings" in recipe ? "Additions" : "Ingredients"}</h4>
                                 <ul>
                                     {recipe.ingredients.map((ing) => (
                                         <li key={ing}>{ing}</li>
@@ -207,6 +221,12 @@ function RecipeRow({
                                     ))}
                                 </ol>
                             </section>
+                            {"note" in recipe && (
+                                <section>
+                                    <h4>Note</h4>
+                                    <p>{recipe.note}</p>
+                                </section>
+                            )}
                         </div>
                     </td>
                 </tr>
@@ -218,10 +238,12 @@ function RecipeRow({
 function RecipeTable({
     title,
     note,
+    columns,
     recipes,
 }: {
     title: string;
     note: string;
+    columns: Column[];
     recipes: AnyRecipe[];
 }) {
     const [openName, setOpenName] = useState<string | null>(null);
@@ -229,9 +251,6 @@ function RecipeTable({
         key: "total_time" | "active_time";
         dir: 1 | -1;
     } | null>(null);
-    const columns =
-        "batch_servings" in (recipes[0] ?? {}) ? batchColumns : quickColumns;
-
     function cycleSort(colKey: string) {
         if (colKey !== "total" && colKey !== "active") return;
         const key =
@@ -251,7 +270,7 @@ function RecipeTable({
         sort === null
             ? recipes
             : [...recipes].sort(
-                  (a, b) => (a[sort.key] - b[sort.key]) * sort.dir,
+                  (a, b) => ("total_time" in a && "total_time" in b ? a[sort.key] - b[sort.key] : 0) * sort.dir,
               );
 
     return (
@@ -291,7 +310,7 @@ function RecipeTable({
                 <tbody>
                     {sorted.map((r) => (
                         <RecipeRow
-                            key={r.name}
+                            key={"id" in r ? r.id : r.name}
                             recipe={r}
                             columns={columns}
                             open={openName === r.name}
@@ -302,6 +321,23 @@ function RecipeTable({
                     ))}
                 </tbody>
             </table>
+        </section>
+    );
+}
+
+function SmoothieNotes() {
+    const { dry_mix } = recipes.smoothie_notes;
+    return (
+        <section className="smoothie-notes">
+            <details>
+                <summary>Dry mix for 14 servings</summary>
+                {dry_mix.map((text) => <p key={text}>{text}</p>)}
+            </details>
+            <p className="dim">
+                Household measures are approximate. Weigh fruit without peels,
+                pits or cores. Estimates include the base and assume 120 kcal
+                and 24 g protein per 30 g whey.
+            </p>
         </section>
     );
 }
@@ -335,13 +371,22 @@ export default function App() {
                     <RecipeTable
                         title="Quick"
                         note={`${recipes.quick.length} recipes · fast start-to-ready`}
+                        columns={quickColumns}
                         recipes={recipes.quick}
                     />
                     <RecipeTable
                         title="Batch"
                         note={`${recipes.batch.length} recipes · low active time, freezer-friendly`}
+                        columns={batchColumns}
                         recipes={recipes.batch}
                     />
+                    <RecipeTable
+                        title="Smoothies"
+                        note={`${recipes.smoothies.length} recipes · estimates per serving · all contain milk (whey)`}
+                        columns={smoothieColumns}
+                        recipes={recipes.smoothies}
+                    />
+                    <SmoothieNotes />
                 </>
             )}
             {tab === "sauces" && <SaucesTab view={sauceView} />}

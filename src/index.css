@@ -386,3 +386,15 @@ div.build-cell {
     font-size: 12px;
     color: var(--text-dim);
 }
+
+.smoothie-notes {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.smoothie-notes summary {
+    cursor: pointer;
+    padding: 4px 0;
+    font-weight: 500;
+}

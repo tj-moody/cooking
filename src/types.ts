@@ -1,14 +1,23 @@
-interface RecipeBase {
+interface RecipeDetails {
     name: string;
+    calories_kcal: number;
+    protein_g: number;
+    ingredients: string[];
+    steps: string[];
+}
+
+export interface SmoothieRecipe extends RecipeDetails {
+    id: string;
+    servings: number;
+    note: string;
+}
+
+interface RecipeBase extends RecipeDetails {
     cuisine: string;
     total_time: number;
     active_time: number;
     equipment: string[];
-    calories_kcal: number;
-    protein_g: number;
     sauce?: string | null;
-    ingredients: string[];
-    steps: string[];
 }
 
 export type QuickRecipe = RecipeBase;
@@ -33,6 +42,11 @@ export interface Sauce {
 export interface RecipesData {
   quick: QuickRecipe[]
   batch: BatchRecipe[]
+  smoothie_base: string[]
+  smoothies: SmoothieRecipe[]
+  smoothie_notes: {
+    dry_mix: string[]
+  }
 }
 
 export interface Protein {

@@ -527,5 +527,202 @@
         "Season late (hock is salty); serve over rice with hot sauce."
       ]
     }
-  ]
+  ],
+  "smoothie_base": [
+    "30 g Vanilla whey protein powder (1 scoop if labeled 30 g)",
+    "45 g Rolled oats (Generous ½ cup)",
+    "8 g Chia seeds (2 tsp)",
+    "30 ml Neutral oil (canola) (2 tbsp)"
+  ],
+  "smoothies": [
+    {
+      "id": "smoothie-brown-sugar-peach-cobbler",
+      "name": "Brown sugar peach cobbler",
+      "servings": 1,
+      "calories_kcal": 830,
+      "protein_g": 42,
+      "ingredients": [
+        "50 g Peeled banana (½ banana)",
+        "150 g Frozen peaches (1 medium peach / 1 cup sliced)",
+        "75 g Plain Greek yogurt (5% fat) (⅓ cup)",
+        "75 ml Whole milk (5 tbsp)",
+        "8 g Brown sugar (2 tsp)",
+        "0.7 g Cinnamon (¼ tsp)",
+        "0.25 g Ground ginger (⅛ tsp)",
+        "0.1 g Nutmeg (Small pinch)",
+        "0.1 ml Almond extract (2 drops)",
+        "0.3 g Salt (Pinch)"
+      ],
+      "steps": [
+        "For the main jug, add oil, liquid flavorings and any listed milk or yogurt.",
+        "Add the banana, dry ingredients and frozen fruit. Secure the lid and run the smoothie program until smooth.",
+        "Use the main jug whenever the personal cup would exceed its fill line."
+      ],
+      "note": "Add water to desired thickness. Start with two drops of almond extract so the peach stays prominent."
+    },
+    {
+      "id": "smoothie-strawberries-and-cream",
+      "name": "Strawberries & cream",
+      "servings": 1,
+      "calories_kcal": 830,
+      "protein_g": 43,
+      "ingredients": [
+        "50 g Peeled banana (½ banana)",
+        "150 g Frozen strawberries (10–12 berries / 1 cup)",
+        "100 g Plain Greek yogurt (5% fat) (Scant ½ cup)",
+        "50 ml Whole milk (3½ tbsp)",
+        "14 g Honey (2 tsp)",
+        "5 ml Lemon juice (1 tsp)",
+        "0.05 ml Almond extract (1 drop)",
+        "0.3 g Salt (Pinch)"
+      ],
+      "steps": [
+        "For the main jug, add oil, liquid flavorings and any listed milk or yogurt.",
+        "Add the banana, dry ingredients and frozen fruit. Secure the lid and run the smoothie program until smooth.",
+        "Use the main jug whenever the personal cup would exceed its fill line."
+      ],
+      "note": "Add water to desired thickness. Taste before adding an optional second drop of almond extract."
+    },
+    {
+      "id": "smoothie-mango-cardamom-lassi",
+      "name": "Mango cardamom lassi",
+      "servings": 1,
+      "calories_kcal": 845,
+      "protein_g": 44,
+      "ingredients": [
+        "50 g Peeled banana (½ banana)",
+        "150 g Frozen mango (½ large mango / 1 cup)",
+        "120 g Plain Greek yogurt (5% fat) (½ cup)",
+        "7 g Honey (1 tsp)",
+        "10 ml Lime juice (2 tsp)",
+        "0.25 g Cardamom (⅛ tsp / seeds of about 1 pod)",
+        "3 g Fresh ginger (1 tsp grated)",
+        "0.1 g Turmeric (Small pinch)",
+        "0.3 g Salt (Pinch)"
+      ],
+      "steps": [
+        "For the main jug, add oil, liquid flavorings and any listed milk or yogurt.",
+        "Add the banana, dry ingredients and frozen fruit. Secure the lid and run the smoothie program until smooth.",
+        "Use the main jug whenever the personal cup would exceed its fill line."
+      ],
+      "note": "Add water to desired thickness. Finely grate the fresh ginger. If using a cardamom pod, grind only the seeds."
+    },
+    {
+      "id": "smoothie-lemon-blueberry-muffin",
+      "name": "Lemon blueberry muffin",
+      "servings": 1,
+      "calories_kcal": 895,
+      "protein_g": 42,
+      "ingredients": [
+        "100 g Peeled banana (1 banana)",
+        "130 g Frozen blueberries (Scant 1 cup)",
+        "75 g Plain Greek yogurt (5% fat) (⅓ cup)",
+        "75 ml Whole milk (5 tbsp)",
+        "14 g Honey (2 tsp)",
+        "10 ml Lemon juice (2 tsp)",
+        "0.7 g Cinnamon (¼ tsp)",
+        "0.1 ml Almond extract (2 drops)",
+        "0.3 g Salt (Pinch)"
+      ],
+      "steps": [
+        "For the main jug, add oil, liquid flavorings and any listed milk or yogurt.",
+        "Add the banana, dry ingredients and frozen fruit. Secure the lid and run the smoothie program until smooth.",
+        "Use the main jug whenever the personal cup would exceed its fill line."
+      ],
+      "note": "Add water to desired thickness. Blend until the blueberry skins are finely dispersed."
+    },
+    {
+      "id": "smoothie-tropical-pineapple-mango",
+      "name": "Tropical pineapple mango",
+      "servings": 1,
+      "calories_kcal": 780,
+      "protein_g": 34,
+      "ingredients": [
+        "100 g Peeled banana (1 banana)",
+        "100 g Frozen pineapple (⅛ pineapple / ⅔ cup)",
+        "80 g Frozen mango (¼ large mango / ½ cup)",
+        "7 g Honey (1 tsp)",
+        "5 ml Lime juice (1 tsp)"
+      ],
+      "steps": [
+        "For the main jug, add oil, liquid flavorings and any listed milk or yogurt.",
+        "Add the banana, dry ingredients and frozen fruit. Secure the lid and run the smoothie program until smooth.",
+        "Use the main jug whenever the personal cup would exceed its fill line."
+      ],
+      "note": "Add water to desired thickness. Use a fresh banana for a lighter texture. Serve immediately."
+    },
+    {
+      "id": "smoothie-strawberry-mango",
+      "name": "Strawberry mango",
+      "servings": 1,
+      "calories_kcal": 825,
+      "protein_g": 40,
+      "ingredients": [
+        "50 g Peeled banana (½ banana)",
+        "100 g Frozen mango (⅓ large mango / ⅔ cup)",
+        "100 g Frozen strawberries (7–8 berries / ⅔ cup)",
+        "75 g Plain Greek yogurt (5% fat) (⅓ cup)",
+        "14 g Honey (2 tsp)",
+        "5 ml Lime juice (1 tsp)"
+      ],
+      "steps": [
+        "For the main jug, add oil, liquid flavorings and any listed milk or yogurt.",
+        "Add the banana, dry ingredients and frozen fruit. Secure the lid and run the smoothie program until smooth.",
+        "Use the main jug whenever the personal cup would exceed its fill line."
+      ],
+      "note": "Add water to desired thickness. For a bowl, freeze the banana. Use the main jug and its tamper."
+    },
+    {
+      "id": "smoothie-strawberry-blueberry-banana",
+      "name": "Strawberry blueberry banana",
+      "servings": 1,
+      "calories_kcal": 800,
+      "protein_g": 38,
+      "ingredients": [
+        "100 g Peeled banana (1 banana)",
+        "80 g Frozen strawberries (5–6 berries / ½ cup)",
+        "80 g Frozen blueberries (½ cup)",
+        "50 g Plain Greek yogurt (5% fat) (3½ tbsp)",
+        "7 g Honey (1 tsp)"
+      ],
+      "steps": [
+        "For the main jug, add oil, liquid flavorings and any listed milk or yogurt.",
+        "Add the banana, dry ingredients and frozen fruit. Secure the lid and run the smoothie program until smooth.",
+        "Use the main jug whenever the personal cup would exceed its fill line."
+      ],
+      "note": "Add water to desired thickness. Use fresh banana for a drinkable smoothie or frozen banana for a thicker blend."
+    },
+    {
+      "id": "smoothie-carrot-cake",
+      "name": "Carrot cake",
+      "servings": 1,
+      "calories_kcal": 890,
+      "protein_g": 43,
+      "ingredients": [
+        "100 g Peeled banana (1 banana)",
+        "100 g Raw carrot (1 large or 2 medium)",
+        "40 g Frozen pineapple (¼ cup)",
+        "75 g Plain Greek yogurt (5% fat) (⅓ cup)",
+        "100 ml Whole milk (Scant ½ cup)",
+        "8 g Brown sugar (2 tsp)",
+        "2 g Cinnamon (¾ tsp)",
+        "0.5 g Ground ginger (¼ tsp)",
+        "0.25 g Nutmeg (⅛ tsp)",
+        "0.1 g Cloves (Tiny pinch)",
+        "0.3 g Salt (Pinch)"
+      ],
+      "steps": [
+        "First blend the chopped carrot with the milk until smooth.",
+        "Add the remaining ingredients, secure the lid and run the smoothie program until smooth.",
+        "Use the main jug whenever the personal cup would exceed its fill line."
+      ],
+      "note": "Add water to desired thickness. Blend the carrot and milk first, before adding the dry mix."
+    }
+  ],
+  "smoothie_notes": {
+    "dry_mix": [
+      "Mill 630 g rolled oats in a dry Breville Super Q main jug in two 315 g batches on MILL for 30–60 seconds each. Let the flour cool. Mix thoroughly with 420 g vanilla whey and 112 g whole chia seeds. Store airtight in a cool, dry place. Stir before weighing each portion.",
+      "Use 83 g of the premix in place of the oats, whey and chia. Add 30 ml oil separately at blending time. Keep the banana, flavorings and liquids separate from the bulk mix."
+    ]
+  }
 }
